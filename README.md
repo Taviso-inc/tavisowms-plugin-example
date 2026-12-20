@@ -110,7 +110,7 @@ https://raw.githubusercontent.com/Taviso-inc/tavisowms-plugin-example/main/tavis
 | 京东连接器 `connector-jd` | [connectors/jd](./connectors/jd/) | 电商 | 出库/入库过账、低库存、盘点调整 | `https://github.com/Taviso-inc/tavisowms-plugin-example/tree/main/connectors/jd` |
 | 拼多多连接器 `connector-pinduoduo` | [connectors/pinduoduo](./connectors/pinduoduo/) | 电商 | 出库/入库过账、低库存、盘点调整 | `https://github.com/Taviso-inc/tavisowms-plugin-example/tree/main/connectors/pinduoduo` |
 
-每个连接器 manifest 均为 v1.0.0、`developerId: dev-taviso-inc-inc`、`engines.tavisowms: >=1.7.4`，配置项含中台接收地址（`webhookUrl`，必填）、签名密钥（`secret`，必填、掩码）、平台 AppKey（登记备查）与账套/店铺、默认仓库登记项。逐个校验：
+每个连接器 manifest 均为 v1.0.0、`developerId: dev-taviso-inc`、`engines.tavisowms: >=1.7.4`，配置项含中台接收地址（`webhookUrl`，必填）、签名密钥（`secret`，必填、掩码）、平台 AppKey（登记备查）与账套/店铺、默认仓库登记项。逐个校验：
 
 ```bash
 for f in connectors/*/taviso-plugin.json; do node scripts/validate-manifest.mjs "$f"; done
