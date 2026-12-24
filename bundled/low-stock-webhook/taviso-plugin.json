@@ -1,0 +1,55 @@
+{
+  "id": "low-stock-webhook",
+  "name": "低库存 Webhook 通知",
+  "version": "1.1.0",
+  "description": "库存低于阈值时推送 Webhook",
+  "author": "Taviso",
+  "developerId": "dev-taviso",
+  "engines": {
+    "tavisowms": ">=1.7.4"
+  },
+  "permissions": [
+    "inventory:read",
+    "webhook:send"
+  ],
+  "hooks": [
+    "inventory.low_stock"
+  ],
+  "configSchema": [
+    {
+      "key": "webhookUrl",
+      "label": "Webhook 地址",
+      "type": "url",
+      "required": true,
+      "placeholder": "https://example.com/hook",
+      "help": "必填。库存跌破阈值时向此地址 POST JSON（带签名头）。内网/本机地址会被 SSRF 防护拦截。"
+    },
+    {
+      "key": "threshold",
+      "label": "低库存阈值",
+      "type": "number",
+      "default": 10,
+      "min": 0,
+      "max": 1000000,
+      "help": "商品未设安全库存时用此阈值；已设安全库存的商品以安全库存为准。"
+    },
+    {
+      "key": "cooldownHours",
+      "label": "重复提醒间隔（小时）",
+      "type": "number",
+      "default": 24,
+      "min": 0,
+      "max": 720,
+      "help": "同一商品在此间隔内只提醒一次，避免每次出库都刷屏；0 表示每次都提醒。"
+    },
+    {
+      "key": "secret",
+      "label": "签名密钥",
+      "type": "string",
+      "secret": true,
+      "required": true,
+      "help": "必填。宿主用它做 HMAC-SHA256 签名（x-tavisowms-signature，含时间戳与事件 ID 防重放），接收方须验签。"
+    }
+  ],
+  "integrity": "sha256:3283a9d9d27a08a83848c03696aa908df959bc4541ce0b618508d9ccdc4282a9"
+}

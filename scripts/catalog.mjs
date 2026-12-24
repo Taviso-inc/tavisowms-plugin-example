@@ -3,7 +3,7 @@ import {createHash,sign,verify} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {homedir} from 'node:os'
 import assert from 'node:assert/strict'
-const entries=[], ids=new Set()
+const entries=[], bundled=[], ids=new Set()
 function scan(dir=''){
   for(const item of readdirSync(dir||'.',{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){
     if(item.name.startsWith('.')||item.name==='node_modules')continue
@@ -13,13 +13,15 @@ function scan(dir=''){
     assert.ok(item.isFile() && /^(?:[a-zA-Z0-9_-]+\/)*taviso-plugin\.json$/.test(file),file)
     execFileSync(process.execPath,['scripts/validate-manifest.mjs',file],{stdio:'inherit'})
     const bytes=read(file), {id,name,description,version,developerId,permissions,hooks,engines}=JSON.parse(bytes)
-    assert.ok(!ids.has(id) && bytes.length<=65536 && developerId==='dev-taviso-inc',file)
+    const embedded=file.startsWith('bundled/')
+    assert.ok(!ids.has(id) && bytes.length<=65536 && developerId===(embedded?'dev-taviso':'dev-taviso-inc'),file)
     ids.add(id)
-    entries.push({id,name,description,version,developerId,permissions,hooks,engines,file,sha256:createHash('sha256').update(bytes).digest('hex')})
+    const list=embedded?bundled:entries
+    list.push({id,name,description,version,developerId,permissions,hooks,engines,file,sha256:createHash('sha256').update(bytes).digest('hex')})
   }
 }
 scan()
-const catalog={schema:1,plugins:entries}
+const catalog={schema:1,plugins:entries,bundled}
 const data=Buffer.from(JSON.stringify(catalog))
 assert.ok(entries.length && data.length<450000)
 const pub=read('catalog-public.pem')
@@ -34,4 +36,4 @@ if(!process.argv.includes('--lint')){
   assert.ok(verify(null,data,pub,Buffer.from(saved.signature,'base64')))
   assert.ok(read('catalog.json').length<=524288)
 }
-console.log(entries.length,'plugins OK')
+console.log(entries.length,'remote and',bundled.length,'bundled plugins OK')

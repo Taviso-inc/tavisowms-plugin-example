@@ -192,7 +192,67 @@
         "file": "taviso-plugin.json",
         "sha256": "1716c363fecb1f8eec5c68bc1888d79a80fd36d416171a0856fb415ad1a019b7"
       }
+    ],
+    "bundled": [
+      {
+        "id": "daily-report-mail",
+        "name": "每日库存报表",
+        "description": "每日汇总库存与出入库并发送通知",
+        "version": "1.1.0",
+        "developerId": "dev-taviso",
+        "permissions": [
+          "inventory:read",
+          "reports:read",
+          "notify:send"
+        ],
+        "hooks": [
+          "report.daily"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "bundled/daily-report-mail/taviso-plugin.json",
+        "sha256": "1ec42bda130e55df7ad10867614b348111c9bd8143effaf902c4c4fca1513366"
+      },
+      {
+        "id": "label-enhance",
+        "name": "标签打印增强",
+        "description": "打印前为标签附加货位与批次信息",
+        "version": "1.1.0",
+        "developerId": "dev-taviso",
+        "permissions": [
+          "products:read",
+          "label:render"
+        ],
+        "hooks": [
+          "label.before_print"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "bundled/label-enhance/taviso-plugin.json",
+        "sha256": "177a02dcbda171d7e004738153196d5ed39717fcd0e2bee964f2e61da4b64020"
+      },
+      {
+        "id": "low-stock-webhook",
+        "name": "低库存 Webhook 通知",
+        "description": "库存低于阈值时推送 Webhook",
+        "version": "1.1.0",
+        "developerId": "dev-taviso",
+        "permissions": [
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "inventory.low_stock"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "bundled/low-stock-webhook/taviso-plugin.json",
+        "sha256": "e2f19387ce5706e6c34534cb0f32251d7e3fee1c61eee5fe97dd5861a9630d15"
+      }
     ]
   },
-  "signature": "UlmgOb0h9Vgu3u5o8wZ0kTHjCTL56K7Pp73ujKRadk+3T7VD/j8uUevagqWLzT4fMMjDusWcxUvWGOti+AqHDw=="
+  "signature": "oir0IefRQgZV4nBr004irH2jUiG1bp4e6bjd8jo3MPsFYy7MitEVDio/sVsEhFDwfKYdk6aC8YSXwTAMO/RADQ=="
 }

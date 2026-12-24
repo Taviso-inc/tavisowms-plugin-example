@@ -1,0 +1,35 @@
+{
+  "id": "label-enhance",
+  "name": "标签打印增强",
+  "version": "1.1.0",
+  "description": "打印前为标签附加货位与批次信息",
+  "author": "Taviso",
+  "developerId": "dev-taviso",
+  "engines": {
+    "tavisowms": ">=1.7.4"
+  },
+  "permissions": [
+    "products:read",
+    "label:render"
+  ],
+  "hooks": [
+    "label.before_print"
+  ],
+  "configSchema": [
+    {
+      "key": "showLocation",
+      "label": "显示货位",
+      "type": "boolean",
+      "default": true,
+      "help": "打印标签时在标签上附加该商品当前有库存的货位编码。"
+    },
+    {
+      "key": "showBatch",
+      "label": "显示批次",
+      "type": "boolean",
+      "default": true,
+      "help": "打印标签时在标签上附加该商品当前有库存的批次号。"
+    }
+  ],
+  "integrity": "sha256:3ea354b5cac8cb70842fbcd0c9b30d0e651eb094e55d5c20d760124759d4a204"
+}

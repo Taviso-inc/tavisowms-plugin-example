@@ -1,0 +1,45 @@
+{
+  "id": "daily-report-mail",
+  "name": "每日库存报表",
+  "version": "1.1.0",
+  "description": "每日汇总库存与出入库并发送通知",
+  "author": "Taviso",
+  "developerId": "dev-taviso",
+  "engines": {
+    "tavisowms": ">=1.7.4"
+  },
+  "permissions": [
+    "inventory:read",
+    "reports:read",
+    "notify:send"
+  ],
+  "hooks": [
+    "report.daily"
+  ],
+  "configSchema": [
+    {
+      "key": "hour",
+      "label": "发送小时",
+      "type": "number",
+      "default": 8,
+      "min": 0,
+      "max": 23,
+      "help": "每天到此小时（服务器时间）自动生成并发送；也可随时点「测试运行」立即预览/发送。"
+    },
+    {
+      "key": "recipients",
+      "label": "收件邮箱",
+      "type": "string",
+      "placeholder": "a@example.com, b@example.com",
+      "help": "多个邮箱用英文逗号分隔。留空则发给所有已填邮箱的管理员账号。"
+    },
+    {
+      "key": "enabledMail",
+      "label": "邮件通知",
+      "type": "boolean",
+      "default": true,
+      "help": "关闭后只生成报表并记录在运行日志，不发邮件（需先在邮件设置里配好 SMTP）。"
+    }
+  ],
+  "integrity": "sha256:c28c7f6f2ed4f62addd16188742598656f7a0a2091cb7d066a45d1043f266025"
+}
