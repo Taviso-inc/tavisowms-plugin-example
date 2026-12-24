@@ -174,6 +174,122 @@
         "sha256": "fe087de6b8a64984a52b4f55cfcd4cbe1ac9a7d8b261f7da4bccd02ee0adc357"
       },
       {
+        "id": "count-followup",
+        "name": "盘点复核清单",
+        "description": "盘点结算后按单号生成复核任务，方便交接班核对原始盘点单。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stocktake.adjusted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/count-followup/taviso-plugin.json",
+        "sha256": "ec2eb078c592f870169ef18ad8f22c08db57a9a8ecd05fd1bccd53b399107fbf"
+      },
+      {
+        "id": "daily-operations",
+        "name": "每日经营摘要",
+        "description": "在指定小时记录当日截至推送时的库存金额、出入库数量、净变动和低库存品种数。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "reports:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "report.daily"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/daily-operations/taviso-plugin.json",
+        "sha256": "660bf2450ddf955338b5273a53ab5f06d6429d6b17d9a866be469be0c7459f9c"
+      },
+      {
+        "id": "department-issues",
+        "name": "部门领用台账",
+        "description": "按出库单、使用部门和商品汇总领用数量与金额，标记未登记部门的明细。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_out:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_out.posted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/department-issues/taviso-plugin.json",
+        "sha256": "74f0b38f853b387f1feb1f131ae0812184ab0dcc642c75f466fcb60478e4c6bc"
+      },
+      {
+        "id": "movement-register",
+        "name": "出入库流水台账",
+        "description": "统一整理入库与出库明细，以正负数量区分方向，便于导出后按仓库和商品对账。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_in:read",
+          "stock_out:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_in.posted",
+          "stock_out.posted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/movement-register/taviso-plugin.json",
+        "sha256": "78d91cc69df3beae7beb2e5183f1340e188b32808fca50d7e3424848d249048d"
+      },
+      {
+        "id": "receipt-cost-check",
+        "name": "入库成本复核",
+        "description": "筛选成本为零、缺少成本或成本为负的入库明细，按入库单列出待核对项。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_in:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_in.posted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/receipt-cost-check/taviso-plugin.json",
+        "sha256": "ff14c048a2eefaae3d39318287eee1cda39e8e38997fa77a1cb3033717400388"
+      },
+      {
+        "id": "reorder-planner",
+        "name": "补货建议单",
+        "description": "按商品安全库存和现存量计算建议补货量，缺口大的商品排在前面。仅生成建议，不自动下单。需配置自有 Webhook 接收服务。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "inventory.low_stock"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.6.2 <2.0.0"
+        },
+        "file": "plugins/reorder-planner/taviso-plugin.json",
+        "sha256": "138466112698e6db6863d5c8279e6b7cfd6691a555a6355d3a24573f8848bf89"
+      },
+      {
         "id": "example-low-stock-webhook",
         "name": "示例：低库存 Webhook 通知",
         "description": "Tavisowms 外部插件示例：库存低于阈值时向配置的 Webhook 地址推送 JSON 通知。声明式插件，不携带、不执行任何代码。",
@@ -254,5 +370,5 @@
       }
     ]
   },
-  "signature": "oir0IefRQgZV4nBr004irH2jUiG1bp4e6bjd8jo3MPsFYy7MitEVDio/sVsEhFDwfKYdk6aC8YSXwTAMO/RADQ=="
+  "signature": "ee34QAkxP7wXaUNkZwYMCfZTtbDXUbHg8qS9hgcTuuyEfhOe6smAsuV1mP2SvOfguAnfuPac1Og/FTwd81GgCg=="
 }

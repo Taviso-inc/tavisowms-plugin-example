@@ -13,5 +13,6 @@ jobs:
         with:
           node-version: "22"
       - run: node scripts/catalog.mjs --lint
+      - run: python3 receiver/test_app.py
       - if: github.event_name != 'pull_request'
         run: node scripts/catalog.mjs

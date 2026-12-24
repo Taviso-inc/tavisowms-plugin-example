@@ -5,3 +5,7 @@ node_modules/
 !catalog-public.pem
 *.key
 .env*
+
+__pycache__/
+*.sqlite3*
+*.csv

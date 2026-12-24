@@ -1,0 +1,46 @@
+{
+  "id": "daily-operations",
+  "name": "每日经营摘要",
+  "version": "1.0.0",
+  "author": "Taviso",
+  "developerId": "dev-taviso-inc",
+  "license": "Apache-2.0",
+  "description": "在指定小时记录当日截至推送时的库存金额、出入库数量、净变动和低库存品种数。需配置自有 Webhook 接收服务。",
+  "engines": {
+    "tavisowms": ">=1.7.6.2 <2.0.0"
+  },
+  "permissions": [
+    "reports:read",
+    "webhook:send"
+  ],
+  "hooks": [
+    "report.daily"
+  ],
+  "configSchema": [
+    {
+      "key": "webhookUrl",
+      "label": "业务接收地址",
+      "type": "url",
+      "required": true,
+      "placeholder": "https://example.com/events",
+      "help": "填写自有 HTTPS 接收服务地址。请先部署仓库提供的接收工具或兼容服务。"
+    },
+    {
+      "key": "secret",
+      "label": "签名密钥",
+      "type": "string",
+      "required": true,
+      "secret": true,
+      "help": "与接收工具中该插件的独立密钥一致。"
+    },
+    {
+      "key": "hour",
+      "label": "发送小时（服务器时间）",
+      "type": "number",
+      "min": 0,
+      "max": 23,
+      "default": 20
+    }
+  ],
+  "integrity": "sha256:2216ba2a3a1e4efdaaf96f089f68d82243b6914e99d81b4405354291651fc641"
+}

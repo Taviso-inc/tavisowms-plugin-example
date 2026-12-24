@@ -1,0 +1,38 @@
+{
+  "id": "receipt-cost-check",
+  "name": "入库成本复核",
+  "version": "1.0.0",
+  "author": "Taviso",
+  "developerId": "dev-taviso-inc",
+  "license": "Apache-2.0",
+  "description": "筛选成本为零、缺少成本或成本为负的入库明细，按入库单列出待核对项。需配置自有 Webhook 接收服务。",
+  "engines": {
+    "tavisowms": ">=1.7.6.2 <2.0.0"
+  },
+  "permissions": [
+    "stock_in:read",
+    "webhook:send"
+  ],
+  "hooks": [
+    "stock_in.posted"
+  ],
+  "configSchema": [
+    {
+      "key": "webhookUrl",
+      "label": "业务接收地址",
+      "type": "url",
+      "required": true,
+      "placeholder": "https://example.com/events",
+      "help": "填写自有 HTTPS 接收服务地址。请先部署仓库提供的接收工具或兼容服务。"
+    },
+    {
+      "key": "secret",
+      "label": "签名密钥",
+      "type": "string",
+      "required": true,
+      "secret": true,
+      "help": "与接收工具中该插件的独立密钥一致。"
+    }
+  ],
+  "integrity": "sha256:dd7acba7fd8e03fc3dba6d282624b629a8d40db04d6ebddb232b828200aefd51"
+}
