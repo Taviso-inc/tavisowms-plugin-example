@@ -17,7 +17,27 @@ function scan(dir=''){
     assert.ok(!ids.has(id) && bytes.length<=65536 && developerId===(embedded?'dev-taviso':'dev-taviso-inc'),file)
     ids.add(id)
     const list=embedded?bundled:entries
-    list.push({id,name,description,version,developerId,permissions,hooks,engines,file,sha256:createHash('sha256').update(bytes).digest('hex')})
+    const meta={}
+    if (!embedded) {
+      const path=dir+id+'.tvspluge'
+      const binary=file.startsWith('plugins/') && item.isFile() && readdirSync(dir).includes('main.wat')
+      const pack={format:'tvspluge/1',manifest:JSON.parse(bytes)}
+      if(binary){
+        const wasm=read(dir+'main.wasm')
+        const mod=new WebAssembly.Module(wasm)
+        assert.equal(WebAssembly.Module.imports(mod).length,0)
+        assert.deepEqual(WebAssembly.Module.exports(mod),[{name:'compute',kind:'function'}])
+        pack.wasm=wasm.toString('base64')
+        meta.codeHash=createHash('sha256').update(wasm).digest('hex')
+      }
+      const content=Buffer.from(JSON.stringify(pack)+'\n')
+      assert.ok(content.length<=131072)
+      if(process.argv.includes('--sign')) write(path,content)
+      if(!process.argv.includes('--lint')) assert.deepEqual(read(path),content)
+      meta.packageFile=path
+      meta.packageHash=createHash('sha256').update(content).digest('hex')
+    }
+    list.push({...meta,id,name,description,version,developerId,permissions,hooks,engines,file,sha256:createHash('sha256').update(bytes).digest('hex')})
   }
 }
 scan()

@@ -1,12 +1,18 @@
-# Taviso 云仓插件中心
+# Tavisowms 插件中心
 
 [插件目录](catalog.json) · [插件开发与运营指南](DEVELOPMENT.md)
 
-本仓库统一发布多个声明式插件。新版云仓默认读取签名目录，管理员在插件中心的「可安装」中选择插件，在「已安装」中配置、升级或卸载。旧版可以沿用下方的单插件链接。
+本仓库同时发布声明式和代码版插件。Tavisowms 默认读取签名目录，管理员在插件中心的「可安装」中选择插件，在「已安装」中配置、升级或卸载。旧版可以沿用下方的单插件链接。
+
+## 选择安装模式
+
+Tavisowms 1.7.6.3 测试版开始，以下六个工具都支持「安装代码版」和「声明式安装」，同一插件一次选择一种。代码版安装后到「已安装」点击「运行」，无需接收器。补货结果显示前 100 条，盘点、成本、部门和流水工具读取最近 100 条明细。声明式模式沿用事件推送，旧安装保留原配置。切换模式前请先自行保存配置，再卸载重装。
+
+14 个外部插件各有独立的 .tvspluge 安装包。签名目录记录包路径和 SHA-256。仅代码版加载经过 WMS 审核的 WebAssembly 模块。内置插件随 WMS 发布。
 
 ## 仓库实用工具
 
-适用于云仓 1.7.6.2 起的兼容版本。先部署[接收工具](receiver/README.md)，再到「插件中心 → 可安装」按名称搜索。接收工具支持生成 CSV，不需要修改云仓数据库。
+声明式安装适用于 Tavisowms 1.7.6.2 起的兼容版本。先部署[接收工具](receiver/README.md)，再到「插件中心 → 可安装」按名称搜索。接收工具支持生成 CSV，不需要修改Tavisowms数据库。
 
 | 插件 | 用途 |
 |---|---|
@@ -19,14 +25,14 @@
 
 ## 目录范围
 
-- [外部连接器](connectors)与根目录的低库存示例可从云仓在线安装。后续扩展放入 plugins/插件标识/ 目录。
-- [内置插件清单](bundled)包含低库存提醒、库存日报、标签增强。目录中的 bundled 字段记录对应版本与文件 SHA-256。云仓直接使用本机版本安装，避免重复下载或覆盖宿主内置功能。
+- [外部连接器](connectors)与根目录的低库存示例可从Tavisowms在线安装。后续扩展放入 plugins/插件标识/ 目录。
+- [内置插件清单](bundled)包含低库存提醒、库存日报、标签增强。目录中的 bundled 字段记录对应版本与文件 SHA-256。Tavisowms直接使用本机版本安装，避免重复下载或覆盖宿主内置功能。
 
 ## 兼容示例
 
 一个可直接照着改的 Tavisowms 外部插件仓库示例：**示例：低库存 Webhook 通知**（`example-low-stock-webhook`）。库存低于阈值时，宿主向管理员配置的 Webhook 地址推送 JSON 通知。
 
-Tavisowms 插件是**声明式**的：每个插件使用一个 manifest（`taviso-plugin.json`）声明权限、钩子与配置项，**不携带、不执行任何代码**。事件由宿主按权限白名单分发；插件没有文件系统、进程或数据库直连权限。manifest 含 `code` / `script` / `entry` / `main` / `command` / `exec` 任一字段会被直接拒绝安装。
+此示例是**声明式**的：每个插件使用一个 manifest（`taviso-plugin.json`）声明权限、钩子与配置项，**不携带、不执行任何代码**。事件由宿主按权限白名单分发；插件没有文件系统、进程或数据库直连权限。manifest 含 `code` / `script` / `entry` / `main` / `command` / `exec` 任一字段会被直接拒绝安装。
 
 ## 仓库结构
 
@@ -53,7 +59,7 @@ https://raw.githubusercontent.com/Taviso-inc/tavisowms-plugin-example/<branch>/t
 
 - `Taviso-inc/tavisowms-plugin-example` 为插件所在的 GitHub 仓库；宿主读取该仓库根目录的 `taviso-plugin.json`。
 - 第二种为 manifest 的 raw 直链，`<branch>` 一般为 `main`；也可用 tag / commit 锁定版本，例如 `.../Taviso-inc/tavisowms-plugin-example/v1.0.0/taviso-plugin.json`。
-- 宿主只拉取并校验 manifest，不下载、不执行仓库中的任何代码。安装前插件中心会展示插件声明的权限与钩子，管理员确认后才安装；安装后默认停用，填好必填配置再启用。
+- 旧版只拉取清单。新版同时校验安装包，声明式模式不加载代码。安装前插件中心会展示插件声明的权限与钩子，管理员确认后才安装；安装后默认停用，填好必填配置再启用。
 
 以本示例发布到 GitHub 后为例（占位，发布时替换为真实仓库）：
 
@@ -114,7 +120,7 @@ https://raw.githubusercontent.com/Taviso-inc/tavisowms-plugin-example/main/tavis
 
 1. 仓库根目录必须有 `taviso-plugin.json`，且为合法 JSON 对象；字段规则见上表。
 2. 只声明用得上的权限与钩子（最小权限）；白名单之外的权限 / 钩子会被拒绝安装。
-3. 禁止携带可执行字段（`code` / `script` / `entry` / `main` / `command` / `exec`）；插件逻辑只能通过宿主分发的事件 + Webhook 在外部系统实现。
+3. 禁止携带可执行字段（`code` / `script` / `entry` / `main` / `command` / `exec`）；声明式插件逻辑通过宿主分发的事件 + Webhook 在外部系统实现。
 4. `id` 与 `developerId` 发布后保持不变；升级时递增 `version`（`x.y.z`），建议同步打 Git tag（如 `v1.0.1`），方便管理员用 tag 链接锁定版本。
 5. 配置项给清晰的 `label` 与 `help`；密钥类配置标 `secret: true`；不要在 manifest 里写任何真实密钥、令牌或客户数据。
 6. 提交前本地校验：`node scripts/validate-manifest.mjs`（需 Node 18+）；push / PR 时 GitHub Actions 会自动跑同一校验（`.github/workflows/validate.yml`），校验不过不要发布。
@@ -147,7 +153,7 @@ for f in connectors/*/taviso-plugin.json; do node scripts/validate-manifest.mjs 
 3. **权限最小化**：只声明真正需要的权限与钩子（白名单见上表），钩子须同时声明其要求权限；README 写明每个权限的用途。更新时权限/钩子扩张须管理员二次确认。
 4. **哈希校验（必填）**：`integrity` 必填，为规范化载荷（manifest 去掉 `integrity`/`signature` 后递归键排序的紧凑 JSON）的 SHA-256，写成 `sha256:<64 位小写 hex>`。无哈希或哈希不符宿主**拒绝安装/更新**；改任何字段后必须重算（`node scripts/validate-manifest.mjs` 会校验并给出应有值）。
 5. **签名/握手**：建议提供 Ed25519 `signature`（`{algorithm:"ed25519",publicKey,value}`，对同一规范化载荷签名，私钥只在发布机保管、绝不进仓库）。有签名必验签；未签名安装预览会明确警告且安装后默认停用。首装已签名的插件，更新必须用**同一把公钥**签名，换钥或去掉签名会被拒绝（防仓库被接管冒充原开发者）。`repository` 填写时必须指向接入的 GitHub 仓库。
-6. **安全沙箱**：插件是声明式的，不携带、不执行代码；无文件系统/进程/数据库直连权限，只能接收宿主按权限白名单组装的事件。逻辑运行在开发者自己的服务上，经 Webhook 接收：必须配置 `secret`（必填、掩码）才分发，请求带 `x-tavisowms-timestamp` 与 `x-tavisowms-signature`（HMAC-SHA256，签名串 `<timestamp>.<body>`），body 带唯一 `eventId`；接收方须验签、校验时间戳新鲜度、按 `eventId` 去重防重放。Webhook 地址走 SSRF 防护，内网/本机/云元数据地址被拦截，请用公网 https。manifest 与配置里不要写真实密钥/令牌/客户数据，密钥类配置标 `secret: true`。
+6. **安全沙箱**：声明式模式不加载插件代码；无文件系统/进程/数据库直连权限，只能接收宿主按权限白名单组装的事件。逻辑运行在开发者自己的服务上，经 Webhook 接收：必须配置 `secret`（必填、掩码）才分发，请求带 `x-tavisowms-timestamp` 与 `x-tavisowms-signature`（HMAC-SHA256，签名串 `<timestamp>.<body>`），body 带唯一 `eventId`；接收方须验签、校验时间戳新鲜度、按 `eventId` 去重防重放。Webhook 地址走 SSRF 防护，内网/本机/云元数据地址被拦截，请用公网 https。manifest 与配置里不要写真实密钥/令牌/客户数据，密钥类配置标 `secret: true`。
 7. **版本兼容**：`engines.tavisowms` 声明宿主范围（如 `>=1.7.4 <2.0.0`，支持 `>=`/`<=`/`>`/`<`/`=`、空格与、`||` 或、`^`、`~`、`*`），宿主不在范围内拒绝安装/更新。插件 `version` 每次发布递增，同版本改内容不会被识别为更新且哈希/签名会对不上；破坏性变更（权限/钩子/必填配置）升主版本号并在 Release 说明。
 8. **审核清单**：公开仓库且 owner 与 developerId 一致；`id`/`developerId`/签名公钥与以往版本一致；权限最小化且 README 说明用途与数据留存；`engines` 范围合理；配置项有 `help`、密钥标 `secret`；`integrity` 正确、最好有签名；tag/Release 与 manifest `version` 对应且变更说明完整；本地 `node scripts/validate-manifest.mjs` 与 CI 校验通过后再发布。用分支接入可检查更新，用 tag 接入为固定版本。
 

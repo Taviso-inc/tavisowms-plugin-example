@@ -3,6 +3,8 @@
     "schema": 1,
     "plugins": [
       {
+        "packageFile": "connectors/generic-ecommerce/connector-generic-ecommerce.tvspluge",
+        "packageHash": "c044af78c99ead8a2002ed07c212ffaab0bccdf2c883c92ac208faf044f9339b",
         "id": "connector-generic-ecommerce",
         "name": "通用电商连接器",
         "description": "Tavisowms 通用电商连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到通用电商中台接收地址；订单/商品/库存入站配合宿主内置「通用电商」连接器预设。标准字段：tid/orderId + items[{sku,num}]，适合自研商城或订单中台按标准结构转发。",
@@ -27,6 +29,8 @@
         "sha256": "d60a6225f9c6056ba24f4fae8b740e1a2f58e02e07f22398a599a7474b8bae22"
       },
       {
+        "packageFile": "connectors/generic-erp/connector-generic-erp.tvspluge",
+        "packageHash": "caeffc825728438341d7b6124ccd28ee51de44c31498b8be3adc9aba3046d4e8",
         "id": "connector-generic-erp",
         "name": "通用 ERP连接器",
         "description": "Tavisowms 通用 ERP连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到通用 ERP中台接收地址；订单/商品/库存入站配合宿主内置「通用 ERP」连接器预设。标准字段：externalId/warehouseCode/items[{code,quantity}]，适合自研 ERP 或集成中台按标准结构转发。",
@@ -52,6 +56,8 @@
         "sha256": "41059146a7c6ec981a3ff48bd0b960b35390671fa3cc62fe800f2768ee304113"
       },
       {
+        "packageFile": "connectors/jd/connector-jd.tvspluge",
+        "packageHash": "43239a5a1716ab531a206ea5ceb01cf1de961a3598fa9e2b05c44b7c054faaaa",
         "id": "connector-jd",
         "name": "京东连接器",
         "description": "Tavisowms 京东连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到京东中台接收地址；订单/商品/库存入站配合宿主内置「京东」连接器预设。映射京东 orderId/skuId/itemTotal；商家授权与京东开放平台签名在客户中台完成，宿主不直连京东。",
@@ -76,6 +82,8 @@
         "sha256": "f46ab2a7af25206ab439afcc10062b099c400991c72dcabdff6bdec903fc6a73"
       },
       {
+        "packageFile": "connectors/kingdee/connector-kingdee.tvspluge",
+        "packageHash": "1c0c24033c0f094497f88885e6868c573188c897ba4ab92ba5279e996e0ecb6b",
         "id": "connector-kingdee",
         "name": "金蝶连接器",
         "description": "Tavisowms 金蝶连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到金蝶中台接收地址；订单/商品/库存入站配合宿主内置「金蝶」连接器预设。映射金蝶常见字段 FBillNo/FStockNumber/FMaterialNumber/FQty；金蝶开放平台凭据由客户中台持有并转发，宿主不直连金蝶。",
@@ -101,6 +109,8 @@
         "sha256": "2a8ac55f241b6dced1e2b4b30d48d139d47cc0a8f069e60789c84543945924b9"
       },
       {
+        "packageFile": "connectors/pinduoduo/connector-pinduoduo.tvspluge",
+        "packageHash": "a4cf544f1b7636eaba92af4bf37e69801528072f6bd3fffaac88d23e8bf5e41f",
         "id": "connector-pinduoduo",
         "name": "拼多多连接器",
         "description": "Tavisowms 拼多多连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到拼多多中台接收地址；订单/商品/库存入站配合宿主内置「拼多多」连接器预设。映射拼多多 order_sn/goods_id/goods_count；商家授权与拼多多开放平台签名在客户中台完成，宿主不直连拼多多。",
@@ -125,6 +135,8 @@
         "sha256": "982a19db78093fe4682545ff03022300b09554d7022b21ac0561209dd2b6f00e"
       },
       {
+        "packageFile": "connectors/taobao/connector-taobao.tvspluge",
+        "packageHash": "a12c92efce749d46d2592076c77f58b5c882e54d74a2ced521c0e3942a346d72",
         "id": "connector-taobao",
         "name": "淘宝/天猫连接器",
         "description": "Tavisowms 淘宝/天猫连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到淘宝/天猫中台接收地址；订单/商品/库存入站配合宿主内置「淘宝/天猫」连接器预设。映射淘宝 tid/outer_iid/outer_sku_id/num；商家授权与淘宝开放平台签名在客户中台完成，宿主不直连淘宝。",
@@ -149,6 +161,8 @@
         "sha256": "fd7ecde8066ab0e7a1fe1e4b89a14bada73496c3623ca13e9ad8b98282618cc8"
       },
       {
+        "packageFile": "connectors/yonyou/connector-yonyou.tvspluge",
+        "packageHash": "93977ec1c34054ebe1d9a8f86747a0e0e1c30f8bbc1ed2d2df61cf3ce06a3c85",
         "id": "connector-yonyou",
         "name": "用友连接器",
         "description": "Tavisowms 用友连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到用友中台接收地址；订单/商品/库存入站配合宿主内置「用友」连接器预设。映射用友常见字段 cSOCode/cWhCode/cInvCode/iQuantity；用友开放平台凭据由客户中台持有并转发，宿主不直连用友。",
@@ -174,6 +188,9 @@
         "sha256": "fe087de6b8a64984a52b4f55cfcd4cbe1ac9a7d8b261f7da4bccd02ee0adc357"
       },
       {
+        "codeHash": "bb9a9542bbdd83007f65d01aa3924bcbae79afb08c99f6628fa34335c225d166",
+        "packageFile": "plugins/count-followup/count-followup.tvspluge",
+        "packageHash": "ce1ae0569ddfb269d6b7431ba2009efcf5fe30d622719b00fa77a8a7bb11502d",
         "id": "count-followup",
         "name": "盘点复核清单",
         "description": "盘点结算后按单号生成复核任务，方便交接班核对原始盘点单。需配置自有 Webhook 接收服务。",
@@ -193,6 +210,9 @@
         "sha256": "ec2eb078c592f870169ef18ad8f22c08db57a9a8ecd05fd1bccd53b399107fbf"
       },
       {
+        "codeHash": "bb9a9542bbdd83007f65d01aa3924bcbae79afb08c99f6628fa34335c225d166",
+        "packageFile": "plugins/daily-operations/daily-operations.tvspluge",
+        "packageHash": "5407aa7b9ce662ca031074c1030c43cd37a28c7ce8cd7bd2331681f8bf4fc6be",
         "id": "daily-operations",
         "name": "每日经营摘要",
         "description": "在指定小时记录当日截至推送时的库存金额、出入库数量、净变动和低库存品种数。需配置自有 Webhook 接收服务。",
@@ -212,6 +232,9 @@
         "sha256": "660bf2450ddf955338b5273a53ab5f06d6429d6b17d9a866be469be0c7459f9c"
       },
       {
+        "codeHash": "55dc3b977856e4f8f07b28e2c2e8394ef1d7b67e6ea8f973ea77e200b589f9e1",
+        "packageFile": "plugins/department-issues/department-issues.tvspluge",
+        "packageHash": "319cb57dc273b387a2cbb2f9c712a715395c9c55fb5770c8b8384a7e2b78313d",
         "id": "department-issues",
         "name": "部门领用台账",
         "description": "按出库单、使用部门和商品汇总领用数量与金额，标记未登记部门的明细。需配置自有 Webhook 接收服务。",
@@ -231,6 +254,9 @@
         "sha256": "74f0b38f853b387f1feb1f131ae0812184ab0dcc642c75f466fcb60478e4c6bc"
       },
       {
+        "codeHash": "55dc3b977856e4f8f07b28e2c2e8394ef1d7b67e6ea8f973ea77e200b589f9e1",
+        "packageFile": "plugins/movement-register/movement-register.tvspluge",
+        "packageHash": "6a05bcc7d975f91bb5128054e178c735319f3b3a905e0bb58a92499f65945778",
         "id": "movement-register",
         "name": "出入库流水台账",
         "description": "统一整理入库与出库明细，以正负数量区分方向，便于导出后按仓库和商品对账。需配置自有 Webhook 接收服务。",
@@ -252,6 +278,9 @@
         "sha256": "78d91cc69df3beae7beb2e5183f1340e188b32808fca50d7e3424848d249048d"
       },
       {
+        "codeHash": "8ba089af3a0fa125f87f0c3024d4a98946bbd5d99bb139ee5227c4d379492644",
+        "packageFile": "plugins/receipt-cost-check/receipt-cost-check.tvspluge",
+        "packageHash": "e772f409d904f63f6462940f35a00a5c93aee2132ac4b14b6bc3552a2f2f1015",
         "id": "receipt-cost-check",
         "name": "入库成本复核",
         "description": "筛选成本为零、缺少成本或成本为负的入库明细，按入库单列出待核对项。需配置自有 Webhook 接收服务。",
@@ -271,6 +300,9 @@
         "sha256": "ff14c048a2eefaae3d39318287eee1cda39e8e38997fa77a1cb3033717400388"
       },
       {
+        "codeHash": "5ac43f7a030aebe5f49ef04453cc7de1230f56dc3c01c39ed5f7b88291ebe132",
+        "packageFile": "plugins/reorder-planner/reorder-planner.tvspluge",
+        "packageHash": "5b46d88f084990504e4858bcf6e8d71753fad7173e301bf515e4d42bce1bab1c",
         "id": "reorder-planner",
         "name": "补货建议单",
         "description": "按商品安全库存和现存量计算建议补货量，缺口大的商品排在前面。仅生成建议，不自动下单。需配置自有 Webhook 接收服务。",
@@ -290,6 +322,8 @@
         "sha256": "138466112698e6db6863d5c8279e6b7cfd6691a555a6355d3a24573f8848bf89"
       },
       {
+        "packageFile": "example-low-stock-webhook.tvspluge",
+        "packageHash": "33c78341f94138dbc6553d5660f026a62b96f6fb1787ac94c1cc755e1a74e7c6",
         "id": "example-low-stock-webhook",
         "name": "示例：低库存 Webhook 通知",
         "description": "Tavisowms 外部插件示例：库存低于阈值时向配置的 Webhook 地址推送 JSON 通知。声明式插件，不携带、不执行任何代码。",
@@ -370,5 +404,5 @@
       }
     ]
   },
-  "signature": "ee34QAkxP7wXaUNkZwYMCfZTtbDXUbHg8qS9hgcTuuyEfhOe6smAsuV1mP2SvOfguAnfuPac1Og/FTwd81GgCg=="
+  "signature": "bYfhMLj62b/IO+odKan0yBxU7ii/Ra/vd8+V8UY7mo+QfsQ6f5NrlX9iH8S6XDXu8PQN9XR8wns73JUQ3MzhDA=="
 }
