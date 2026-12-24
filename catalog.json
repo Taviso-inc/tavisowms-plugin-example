@@ -1,0 +1,198 @@
+{
+  "catalog": {
+    "schema": 1,
+    "plugins": [
+      {
+        "id": "connector-generic-ecommerce",
+        "name": "通用电商连接器",
+        "description": "Tavisowms 通用电商连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到通用电商中台接收地址；订单/商品/库存入站配合宿主内置「通用电商」连接器预设。标准字段：tid/orderId + items[{sku,num}]，适合自研商城或订单中台按标准结构转发。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_out:read",
+          "stock_in:read",
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_out.posted",
+          "stock_in.posted",
+          "inventory.low_stock",
+          "stocktake.adjusted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/generic-ecommerce/taviso-plugin.json",
+        "sha256": "d60a6225f9c6056ba24f4fae8b740e1a2f58e02e07f22398a599a7474b8bae22"
+      },
+      {
+        "id": "connector-generic-erp",
+        "name": "通用 ERP连接器",
+        "description": "Tavisowms 通用 ERP连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到通用 ERP中台接收地址；订单/商品/库存入站配合宿主内置「通用 ERP」连接器预设。标准字段：externalId/warehouseCode/items[{code,quantity}]，适合自研 ERP 或集成中台按标准结构转发。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_in:read",
+          "stock_out:read",
+          "inventory:read",
+          "reports:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_in.posted",
+          "stock_out.posted",
+          "stocktake.adjusted",
+          "report.daily"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/generic-erp/taviso-plugin.json",
+        "sha256": "41059146a7c6ec981a3ff48bd0b960b35390671fa3cc62fe800f2768ee304113"
+      },
+      {
+        "id": "connector-jd",
+        "name": "京东连接器",
+        "description": "Tavisowms 京东连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到京东中台接收地址；订单/商品/库存入站配合宿主内置「京东」连接器预设。映射京东 orderId/skuId/itemTotal；商家授权与京东开放平台签名在客户中台完成，宿主不直连京东。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_out:read",
+          "stock_in:read",
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_out.posted",
+          "stock_in.posted",
+          "inventory.low_stock",
+          "stocktake.adjusted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/jd/taviso-plugin.json",
+        "sha256": "f46ab2a7af25206ab439afcc10062b099c400991c72dcabdff6bdec903fc6a73"
+      },
+      {
+        "id": "connector-kingdee",
+        "name": "金蝶连接器",
+        "description": "Tavisowms 金蝶连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到金蝶中台接收地址；订单/商品/库存入站配合宿主内置「金蝶」连接器预设。映射金蝶常见字段 FBillNo/FStockNumber/FMaterialNumber/FQty；金蝶开放平台凭据由客户中台持有并转发，宿主不直连金蝶。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_in:read",
+          "stock_out:read",
+          "inventory:read",
+          "reports:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_in.posted",
+          "stock_out.posted",
+          "stocktake.adjusted",
+          "report.daily"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/kingdee/taviso-plugin.json",
+        "sha256": "2a8ac55f241b6dced1e2b4b30d48d139d47cc0a8f069e60789c84543945924b9"
+      },
+      {
+        "id": "connector-pinduoduo",
+        "name": "拼多多连接器",
+        "description": "Tavisowms 拼多多连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到拼多多中台接收地址；订单/商品/库存入站配合宿主内置「拼多多」连接器预设。映射拼多多 order_sn/goods_id/goods_count；商家授权与拼多多开放平台签名在客户中台完成，宿主不直连拼多多。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_out:read",
+          "stock_in:read",
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_out.posted",
+          "stock_in.posted",
+          "inventory.low_stock",
+          "stocktake.adjusted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/pinduoduo/taviso-plugin.json",
+        "sha256": "982a19db78093fe4682545ff03022300b09554d7022b21ac0561209dd2b6f00e"
+      },
+      {
+        "id": "connector-taobao",
+        "name": "淘宝/天猫连接器",
+        "description": "Tavisowms 淘宝/天猫连接器插件（声明式）：出入库过账、盘点调整、低库存事件签名推送到淘宝/天猫中台接收地址；订单/商品/库存入站配合宿主内置「淘宝/天猫」连接器预设。映射淘宝 tid/outer_iid/outer_sku_id/num；商家授权与淘宝开放平台签名在客户中台完成，宿主不直连淘宝。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_out:read",
+          "stock_in:read",
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_out.posted",
+          "stock_in.posted",
+          "inventory.low_stock",
+          "stocktake.adjusted"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/taobao/taviso-plugin.json",
+        "sha256": "fd7ecde8066ab0e7a1fe1e4b89a14bada73496c3623ca13e9ad8b98282618cc8"
+      },
+      {
+        "id": "connector-yonyou",
+        "name": "用友连接器",
+        "description": "Tavisowms 用友连接器插件（声明式）：出入库过账、盘点调整、每日报表事件签名推送到用友中台接收地址；订单/商品/库存入站配合宿主内置「用友」连接器预设。映射用友常见字段 cSOCode/cWhCode/cInvCode/iQuantity；用友开放平台凭据由客户中台持有并转发，宿主不直连用友。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "stock_in:read",
+          "stock_out:read",
+          "inventory:read",
+          "reports:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "stock_in.posted",
+          "stock_out.posted",
+          "stocktake.adjusted",
+          "report.daily"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4"
+        },
+        "file": "connectors/yonyou/taviso-plugin.json",
+        "sha256": "fe087de6b8a64984a52b4f55cfcd4cbe1ac9a7d8b261f7da4bccd02ee0adc357"
+      },
+      {
+        "id": "example-low-stock-webhook",
+        "name": "示例：低库存 Webhook 通知",
+        "description": "Tavisowms 外部插件示例：库存低于阈值时向配置的 Webhook 地址推送 JSON 通知。声明式插件，不携带、不执行任何代码。",
+        "version": "1.0.0",
+        "developerId": "dev-taviso-inc",
+        "permissions": [
+          "inventory:read",
+          "webhook:send"
+        ],
+        "hooks": [
+          "inventory.low_stock"
+        ],
+        "engines": {
+          "tavisowms": ">=1.7.4 <2.0.0"
+        },
+        "file": "taviso-plugin.json",
+        "sha256": "1716c363fecb1f8eec5c68bc1888d79a80fd36d416171a0856fb415ad1a019b7"
+      }
+    ]
+  },
+  "signature": "UlmgOb0h9Vgu3u5o8wZ0kTHjCTL56K7Pp73ujKRadk+3T7VD/j8uUevagqWLzT4fMMjDusWcxUvWGOti+AqHDw=="
+}

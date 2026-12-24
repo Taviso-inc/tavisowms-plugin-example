@@ -1,8 +1,14 @@
-# Tavisowms 外部插件示例
+# Taviso 云仓插件中心
+
+[插件目录](catalog.json) · [插件开发与运营指南](DEVELOPMENT.md)
+
+本仓库统一发布多个声明式插件。新版云仓默认读取签名目录，管理员在插件中心的「可安装」中选择插件，在「已安装」中配置、升级或卸载。旧版可以沿用下方的单插件链接。
+
+## 兼容示例
 
 一个可直接照着改的 Tavisowms 外部插件仓库示例：**示例：低库存 Webhook 通知**（`example-low-stock-webhook`）。库存低于阈值时，宿主向管理员配置的 Webhook 地址推送 JSON 通知。
 
-Tavisowms 插件是**声明式**的：仓库里只有一个 manifest（`taviso-plugin.json`）声明权限、钩子与配置项，**不携带、不执行任何代码**。事件由宿主按权限白名单分发；插件没有文件系统、进程或数据库直连权限。manifest 含 `code` / `script` / `entry` / `main` / `command` / `exec` 任一字段会被直接拒绝安装。
+Tavisowms 插件是**声明式**的：每个插件使用一个 manifest（`taviso-plugin.json`）声明权限、钩子与配置项，**不携带、不执行任何代码**。事件由宿主按权限白名单分发；插件没有文件系统、进程或数据库直连权限。manifest 含 `code` / `script` / `entry` / `main` / `command` / `exec` 任一字段会被直接拒绝安装。
 
 ## 仓库结构
 

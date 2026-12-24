@@ -1,17 +1,5 @@
-name: Validate plugin manifest
-
-on:
-  push:
-    paths:
-      - "taviso-plugin.json"
-      - "scripts/validate-manifest.mjs"
-      - ".github/workflows/validate.yml"
-  pull_request:
-    paths:
-      - "taviso-plugin.json"
-      - "scripts/validate-manifest.mjs"
-      - ".github/workflows/validate.yml"
-  workflow_dispatch:
+name: Validate plugin catalog
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -23,8 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
-      # 校验 manifest JSON 合法性与字段规范（必填字段、developerId、
-      # 权限/钩子白名单、钩子-权限配对、configSchema、禁止可执行字段）
-      - name: Validate taviso-plugin.json
-        run: node scripts/validate-manifest.mjs taviso-plugin.json
+          node-version: "22"
+      - run: node scripts/catalog.mjs --lint
+      - if: github.event_name != 'pull_request'
+        run: node scripts/catalog.mjs
